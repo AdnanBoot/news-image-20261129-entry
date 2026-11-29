@@ -225,21 +225,21 @@ def draw_panel(
         draw.text((x + pad_x, cur_y), panel["kicker"], fill=accent, font=kicker_font)
         cur_y += 20
 
-    headline_font = load_font(SERIF_BOLD, 19 if is_lead else 18)
+    headline_font = load_font(SERIF_BOLD, 21 if is_lead else 20)
     headline_lines = wrap_text(draw, panel["headline"], headline_font, inner_w)
     for line in headline_lines:
         draw.text((x + pad_x, cur_y), line, fill=NAVY, font=headline_font)
-        cur_y += 24
-    cur_y += 6
+        cur_y += 26
+    cur_y += 9
 
-    body_font = load_font(SANS_REG, 13)
+    body_font = load_font(SANS_REG, 14)
     body_lines = wrap_text(draw, panel["body"], body_font, inner_w)
     max_body_y = y + height - 10
     for line in body_lines:
-        if cur_y + 18 > max_body_y:
+        if cur_y + 20 > max_body_y:
             raise ValueError(f"Panel '{panel['kicker']}' overflowed vertical bounds")
         draw.text((x + pad_x, cur_y), line, fill=MUTED_NAVY, font=body_font)
-        cur_y += 19
+        cur_y += 21
 
 
 def draw_footers(draw: ImageDraw.ImageDraw, y_top: int) -> None:
